@@ -1,0 +1,165 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: Default Local Group
+  m_EditorClassIdentifier: 
+  m_GroupName: Default Local Group
+  m_Data:
+    m_SerializedData: []
+  m_GUID: 74da0e946d3e0b64285f9385d982def5
+  m_SerializeEntries:
+  - m_GUID: 8b203add991cbe14d92df35bad68d16b
+    m_Address: Assets/HeroPrefab/Assassin/Losh.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 74a600a241257eb49af01ca0d20354ba
+    m_Address: Assets/HeroPrefab/Assassin/Losh/LevelUp.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e67881850757edd458ab3dc77edb26a0
+    m_Address: Assets/CharacterDataFolder/Fighter/Losh.asset
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 594e9e762441c4943a4fd1adf9be616a
+    m_Address: Assets/animator/BaseAnimationController.controller
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3f68e74a0f684a445b06c3fe84294fd2
+    m_Address: Assets/HeroPrefab/Assassin/Losh/VisualEffect/Attack2.asset
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6513d4e144d3dbb49b8ffe971888a69b
+    m_Address: Assets/HeroPrefab/Assassin/Losh/VisualEffect/Attack3.asset
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 85b26559d44cf0f40af844d5705f9c2a
+    m_Address: Assets/HeroPrefab/Fighter/Losh
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 37458c2c71cc6cc4d836c5987b8fe483
+    m_Address: Assets/HeroPrefab/Assassin/Light'Kil/Model3D/Light'Kil.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: aef2cfaa17f397c4eb6e4248abfde418
+    m_Address: Assets/CharacterDataFolder/Assassin/Light'Kil.asset
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 103ccc175c42e314a9e81054df51e8eb
+    m_Address: Assets/HeroPrefab/Assassin/Light'Kil/Animation/LoshAnimatorController.overrideController
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: fcabb9bd9d3fc5e4893287ae3e89d960
+    m_Address: Assets/HeroPrefab/Fighter/Losh/VisualEffect/Slash01.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 844ed2d21755ea14490fce1d75fee2cc
+    m_Address: Assets/HeroPrefab/Fighter/Losh/VisualEffect/Attack1.asset
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 87247063eb0081442b851169f6b3ae3b
+    m_Address: Assets/Kevin Iglesias/Human Character Dummy/Models/Jump Attack.fbx
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 56db1040b3cdc5f41a5514cc44159293
+    m_Address: Assets/MOBA 2023 Series UI Ability Indicators/Range Indicator.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1d802ba5d574b3843bb7702d2df52cd6
+    m_Address: Assets/MOBA 2023 Series UI Ability Indicators/Arrow.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 36c42c65de600e941a9e1353050d84fc
+    m_Address: Assets/MOBA 2023 Series UI Ability Indicators/Circle Indicator_Bg.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a3d9bf816b2c83d439dafd45eb41a0b6
+    m_Address: Assets/MOBA 2023 Series UI Ability Indicators/Cone.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: dcb4ee22133679d40991b514684bb378
+    m_Address: Assets/HeroPrefab/Fighter/Losh/Animation/LoshAnimator.overrideController
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a82d2dca03e89fd47b9e841620f7f313
+    m_Address: Assets/HeroPrefab/Fighter/Losh/Animation/LevelUp.anim
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9f314bc097a1c1a439d32448c9ae75d4
+    m_Address: Assets/HeroPrefab/Fighter/Losh/Animation/Walking3.anim
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3b8f91a0bcc53a44386f7fc4cdf18ab2
+    m_Address: Assets/HeroPrefab/Fighter/Losh/Animation/Idle.anim
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 561f49f19b3767e45afec0599ac3153b
+    m_Address: Assets/HeroPrefab/Fighter/Losh/Animation/Dash.anim
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7c3b5896cb50a7a4ab8981ffe70425c5
+    m_Address: Assets/HeroPrefab/Fighter/Losh/Animation/Attack1.anim
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9d8e6253c75098a478d061bdb581d2fe
+    m_Address: Assets/HeroPrefab/Fighter/Losh/Animation/JumpAttack.anim
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6cef7a89ff3c6454ead5ce279a772e67
+    m_Address: Assets/HeroPrefab/Fighter/Losh/Animation/Attack2.anim
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6a206f16d4c00f242b0ce3e3ccc95bfb
+    m_Address: Assets/HeroPrefab/Fighter/Losh/Animation/Attack3.anim
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b88a639bfd33ff44ea72e5969637e7a4
+    m_Address: Assets/HeroPrefab/Fighter/Losh/VisualEffect/Slash02.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: bd7131fc456ddd64b838850042246d9c
+    m_Address: Assets/HeroPrefab/Fighter/Losh/VisualEffect/Slash03.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: cfeac716d09ca2143abbdcc68192d4e2, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: a3effb2261b7d1246a86d73bdbb7224f, type: 2}
+    - {fileID: 11400000, guid: 569b4e9c4155b88468e63271de6ba25f, type: 2}

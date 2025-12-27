@@ -1,0 +1,222 @@
+using System;
+using System.Collections;
+using UnityEngine;
+using UnityEngine.VFX;
+
+[RequireComponent(typeof(Rigidbody))]
+public class PlayerMovement : MonoBehaviour
+{
+    [Header("Movement Settings")]
+    [Tooltip("Tốc độ di chuyển của nhân vật trên mặt đất")]
+    public float moveSpeed = 5f;
+
+    // --- BIẾN MỚI ---
+    [Tooltip("Tốc độ xoay của nhân vật. Giá trị càng lớn, xoay càng nhanh.")]
+    public float rotationSpeed = 15f;
+
+    [Tooltip("Lực nhảy của nhân vật")]
+    public float jumpForce = 8f;
+
+    [Header("Ground Check Settings")]
+    [Tooltip("Vị trí của điểm kiểm tra đất (tạo một Empty Object con của nhân vật và đặt dưới chân)")]
+    public Transform groundCheck;
+
+    [Tooltip("Bán kính của vòng tròn kiểm tra đất")]
+    public float groundDistance = 0.4f;
+
+    [Tooltip("Layer Mask để xác định đâu là 'mặt đất'")]
+    public LayerMask groundMask;
+
+    // Biến riêng tư
+    private Rigidbody rb;
+    private Vector3 moveDirection;
+    private bool isGrounded;
+    private Animator animator;
+
+    // --- BIẾN MỚI ĐỂ LƯU THAM CHIẾU CAMERA ---
+    private Camera mainCamera;
+
+    public VisualEffect levelUp;
+    //public VisualEffect SkillSpike;
+    [SerializeField]private bool isLevelUp;
+    [SerializeField] private bool isMoving;
+    //public ManagerJoyStick joyStick;
+    // Biến đếm combo
+    [SerializeField] private int comboCounter = 1;
+
+    // Thời gian cho phép để thực hiện đòn tiếp theo trong combo
+    [SerializeField]
+    private float comboResetTime = 1.2f;
+
+    // Biến lưu thời gian của đòn đánh cuối cùng
+    private float lastAttackTime;
+
+    // Cờ để kiểm tra xem nhân vật có đang tấn công hay không
+    // Ngăn người chơi spam nút đánh khi hoạt ảnh chưa kết thúc
+    [SerializeField] private bool isAttacking = false;
+
+    private bool bufferedAttack = false;
+    void Awake()
+    {
+        rb = GetComponent<Rigidbody>();
+        animator = GetComponent<Animator>();
+        rb.freezeRotation = true;
+
+        // Lấy camera chính trong Scene để tính toán hướng di chuyển
+        mainCamera = Camera.main;
+        isLevelUp = false;
+        isMoving = false;
+    }
+
+    void Update()
+    {
+
+        isGrounded = Physics.CheckSphere(groundCheck.position, groundDistance, groundMask);
+        if (Input.GetButtonDown("Fire1"))
+        {
+            Debug.Log("a");
+            Attack();
+        }
+
+        // Tự động reset combo nếu người chơi không tấn công trong một khoảng thời gian
+        CheckComboReset();
+        if (isLevelUp)
+        {
+            // Khi đang Level Up, buộc nhân vật phải đứng yên.
+            // Đây là dòng quan trọng nhất để sửa lỗi.
+            moveDirection = Vector3.zero;
+            isMoving = false;
+            animator.SetBool("isWalking", false);
+        }
+        else
+        {
+           /* if(Input.GetKey(KeyCode.Q)) {
+                SkillSpike.Play();
+            }*/
+            float horizontalInput = Input.GetAxis("Horizontal");
+            float verticalInput = Input.GetAxis("Vertical");
+
+            // --- CÁCH TÍNH HƯỚNG DI CHUYỂN MỚI (DỰA TRÊN CAMERA) ---
+            // Lấy hướng tiến và hướng phải của camera
+            Vector3 camForward = mainCamera.transform.forward;
+            Vector3 camRight = mainCamera.transform.right;
+
+            // Loại bỏ thành phần Y để nhân vật không chúi xuống/ngẩng lên theo camera
+            camForward.y = 0;
+            camRight.y = 0;
+            camForward.Normalize();
+            camRight.Normalize();
+
+            // Kết hợp hướng camera và input của người dùng để tạo ra hướng di chuyển cuối cùng
+            moveDirection = (camForward * verticalInput + camRight * horizontalInput).normalized;
+
+            // Kích hoạt animation đi bộ
+            if (moveDirection != Vector3.zero)
+            {
+                isMoving = true;
+                animator.SetBool("isWalking", true);
+
+                // --- ĐOẠN CODE XOAY NHÂN VẬT ---
+                // Tạo ra một góc xoay nhìn về hướng di chuyển
+                Quaternion targetRotation = Quaternion.LookRotation(moveDirection, Vector3.up);
+
+                // Dùng Slerp để xoay nhân vật mượt mà từ góc hiện tại tới góc mong muốn
+                transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, rotationSpeed * Time.deltaTime);
+            }
+            else
+            {
+                isMoving = false;
+                animator.SetBool("isWalking", false);
+            }
+
+            // Xử lý nhảy
+            if (Input.GetButtonDown("Jump") && isGrounded)
+            {
+                rb.velocity = new Vector3(rb.velocity.x, 0f, rb.velocity.z);
+                rb.AddForce(Vector3.up * jumpForce, ForceMode.Impulse);
+            }
+            if (!isMoving)
+            {
+                if (Input.GetKey(KeyCode.K))
+                {
+                    animator.SetTrigger("LevelUp");
+                    levelUp.Play();
+                    isLevelUp = true;
+                    StartCoroutine(ResetLevelUp(3f));
+                }
+            }
+        }
+
+    }
+    
+
+    void FixedUpdate()
+    {
+        // Di chuyển Rigidbody dựa trên vector hướng đã tính toán
+        Vector3 newPosition = rb.position + moveDirection * moveSpeed * Time.fixedDeltaTime;
+
+        // 2. Sử dụng Rigidbody.MovePosition() để di chuyển nhân vật đến vị trí đó.
+        //    Đây là cách an toàn cho vật lý, nó sẽ xử lý va chạm một cách đúng đắn.
+        rb.MovePosition(newPosition);
+
+        //rb.velocity = new Vector3(moveDirection.x * moveSpeed * Time.fixedDeltaTime, rb.velocity.y, moveDirection.z * moveSpeed * Time.fixedDeltaTime);
+    }
+
+    IEnumerator ResetLevelUp(float timeReset)
+    {
+        yield return new WaitForSeconds(timeReset);
+        isLevelUp = false;
+    }
+    private void Attack()
+    {
+        // Nếu đang trong một hoạt ảnh tấn công
+        if (isAttacking)
+        {
+            // Ghi nhớ rằng người chơi muốn đánh tiếp
+            // nhưng chỉ khi combo chưa đạt tối đa
+            if (comboCounter < 3)
+            {
+                bufferedAttack = true;
+            }
+            return; // Không làm gì thêm tại frame này
+        }
+
+        // Nếu không đang tấn công, thực hiện đòn đánh ngay
+        comboCounter++;
+
+        animator.SetTrigger("Attack" + comboCounter);
+        isAttacking = true;
+        lastAttackTime = Time.time;
+
+        if (comboCounter >= 3)
+        {
+            comboCounter = 0; // Reset tại đây hoặc sau AttackFinished, cả 2 đều được
+        }
+    }
+
+    private void CheckComboReset()
+    {
+        // Chỉ reset combo khi không có gì xảy ra
+        if (!isAttacking && !bufferedAttack && Time.time - lastAttackTime > comboResetTime)
+        {
+            comboCounter = 0;
+        }
+    }
+
+    // HÀM NÀY SẼ ĐƯỢC GỌI BỞI ANIMATION EVENT
+    // Phải là public để Animation Event có thể thấy
+    // HÀM NÀY SẼ ĐƯỢC GỌI BỞI ANIMATION EVENT
+    public void AttackFinished()
+    {
+        // Đòn đánh hiện tại đã xong
+        isAttacking = false;
+
+        // Nếu trong lúc đánh, người chơi đã nhấn nút một lần nữa (có lệnh chờ)
+        if (bufferedAttack)
+        {
+            // Reset cờ đệm và thực hiện ngay đòn đánh tiếp theo
+            bufferedAttack = false;
+            Attack(); // Gọi lại hàm Attack để thực hiện combo
+        }
+    }
+}

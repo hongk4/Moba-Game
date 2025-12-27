@@ -1,0 +1,50 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df0a6e74ddaad2c41846a175d82e91de, type: 3}
+  m_Name: Light'Kil
+  m_EditorClassIdentifier: 
+  heroName: 
+  heroTitle: 
+  heroIcon: {fileID: 0}
+  splashArt: {fileID: 0}
+  description: 
+  modelPrefab:
+    m_AssetGUID: 37458c2c71cc6cc4d836c5987b8fe483
+    m_SubObjectName: 
+    m_SubObjectType: 
+    m_EditorAssetChanged: 0
+  animatorOverrideController:
+    m_AssetGUID: 103ccc175c42e314a9e81054df51e8eb
+    m_SubObjectName: 
+    m_SubObjectType: 
+    m_EditorAssetChanged: 0
+  abilities:
+  - {fileID: 11400000, guid: bd337d905d8c47e43bf22f4b36e3349e, type: 2}
+  - {fileID: 11400000, guid: 1d9ae8eed65a57349bcf2fc99115d2cd, type: 2}
+  - {fileID: 11400000, guid: 4320871de1c0c074d92e618331d0d234, type: 2}
+  baseHealth: 0
+  baseMoveSpeed: 5
+  baseRotationSpeed: 10
+  baseAttackDamage: 0
+  baseMagicDamage: 0
+  baseMana: 0
+  baseAttackSpeed: 0
+  baseCriticalHitChance: 0
+  baseCriticalDamage: 0
+  baseArmor: 0
+  baseMagicResist: 0
+  healthPerLevel: 0
+  attackDamagePerLevel: 0
+  magicDamagePerLevel: 0
+  armorPerLevel: 0
+  magicResistPerLevel: 0
+  manaPerLevel: 0

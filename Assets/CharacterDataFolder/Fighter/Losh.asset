@@ -1,0 +1,50 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df0a6e74ddaad2c41846a175d82e91de, type: 3}
+  m_Name: Losh
+  m_EditorClassIdentifier: 
+  heroName: Losh
+  heroTitle: 
+  heroIcon: {fileID: 0}
+  splashArt: {fileID: 0}
+  description: Assassin
+  modelPrefab:
+    m_AssetGUID: 8b203add991cbe14d92df35bad68d16b
+    m_SubObjectName: 
+    m_SubObjectType: 
+    m_EditorAssetChanged: 0
+  animatorOverrideController:
+    m_AssetGUID: dcb4ee22133679d40991b514684bb378
+    m_SubObjectName: 
+    m_SubObjectType: 
+    m_EditorAssetChanged: 0
+  abilities:
+  - {fileID: 11400000, guid: 844ed2d21755ea14490fce1d75fee2cc, type: 2}
+  - {fileID: 11400000, guid: 3f68e74a0f684a445b06c3fe84294fd2, type: 2}
+  - {fileID: 11400000, guid: 6513d4e144d3dbb49b8ffe971888a69b, type: 2}
+  baseHealth: 800
+  baseMoveSpeed: 5
+  baseRotationSpeed: 10
+  baseAttackDamage: 50
+  baseMagicDamage: 5
+  baseMana: 400
+  baseAttackSpeed: 1
+  baseCriticalHitChance: 15
+  baseCriticalDamage: 2
+  baseArmor: 25
+  baseMagicResist: 15
+  healthPerLevel: 100
+  attackDamagePerLevel: 15
+  magicDamagePerLevel: 0
+  armorPerLevel: 8
+  magicResistPerLevel: 5
+  manaPerLevel: 50
